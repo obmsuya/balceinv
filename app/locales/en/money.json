@@ -74,6 +74,7 @@
     },
     "date": "Date",
     "whatFor": "What was it for?",
+    "assetsGroup": "Things the business keeps (assets)",
     "amount": "Amount ({currency})",
     "paidFrom": "Paid from",
     "putInto": "Put into",
