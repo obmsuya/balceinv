@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  Banknote, Camera, CircleEllipsis, Home, Landmark, Megaphone, Package, Percent, ScrollText, Smartphone, Tag, Truck, Users, Wifi, Wrench, X, Zap,
+  Banknote, Briefcase, Camera, CircleEllipsis, Home, Landmark, Megaphone, Package, Percent, ScrollText, Smartphone, Tag, Truck, Users, Wifi, Wrench, X, Zap,
 } from 'lucide-vue-next'
 import { toast } from 'vue-sonner'
 import PhonePhotoDialog from '@/components/products/PhonePhotoDialog.vue'
@@ -54,6 +54,8 @@ const isExpense = computed(() => props.kind === 'expense')
 const isMove = computed(() => props.kind === 'money_move')
 const isSalary = computed(() => isExpense.value && accounts.value.find(account => account.id === expenseAccountId.value)?.system_key === 'salaries')
 const spendableAccounts = computed<BooksAccount[]>(() => accounts.value.filter(account => account.is_spendable))
+const spendableExpenses = computed(() => spendableAccounts.value.filter(account => account.type === 'expense'))
+const spendableAssets = computed(() => spendableAccounts.value.filter(account => account.type === 'asset'))
 const shops = computed(() => user.value?.shops ?? [])
 const amount = computed(() => inputTextToMinor(amountText.value))
 const workedOutVat = computed(() => {
@@ -154,7 +156,7 @@ const submit = async () => {
           <Label>{{ t('money.form.whatFor') }}</Label>
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
             <button
-              v-for="account in spendableAccounts"
+              v-for="account in spendableExpenses"
               :key="account.id"
               type="button"
               class="flex min-h-12 items-center gap-2 rounded-lg border px-2.5 py-2 text-left text-sm transition-colors hover:bg-accent"
@@ -166,6 +168,23 @@ const submit = async () => {
               <span class="leading-tight">{{ accountName(account) }}</span>
             </button>
           </div>
+          <template v-if="spendableAssets.length">
+            <p class="mt-2 text-xs font-medium text-muted-foreground">{{ t('money.form.assetsGroup') }}</p>
+            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <button
+                v-for="account in spendableAssets"
+                :key="account.id"
+                type="button"
+                class="flex min-h-12 items-center gap-2 rounded-lg border px-2.5 py-2 text-left text-sm transition-colors hover:bg-accent"
+                :class="expenseAccountId === account.id ? 'border-primary bg-primary/5 font-medium' : ''"
+                :aria-pressed="expenseAccountId === account.id"
+                @click="expenseAccountId = account.id"
+              >
+                <component :is="Briefcase" class="size-4 shrink-0 text-muted-foreground" />
+                <span class="leading-tight">{{ accountName(account) }}</span>
+              </button>
+            </div>
+          </template>
         </div>
 
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
