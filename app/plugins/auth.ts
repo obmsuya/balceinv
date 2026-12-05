@@ -3,7 +3,7 @@ import { lastErrorRequestId } from '~/composables/useSupport'
 
 export default defineNuxtPlugin((nuxtApp) => {
   const runtimeConfig = useRuntimeConfig()
-  const { getToken } = useSecureStorage()
+  const { readSessionToken } = useSessionToken()
 
   let licenseRecheck: Promise<void> | null = null
 
@@ -27,7 +27,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     credentials: 'include',
     async onRequest({ options }) {
       if (!isTauri()) return
-      const sessionToken = await getToken('session_token')
+      const sessionToken = readSessionToken()
       if (!sessionToken) return
       const headers = new Headers(options.headers)
       headers.set('Authorization', `Bearer ${sessionToken}`)

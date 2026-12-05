@@ -93,7 +93,7 @@ export interface SetupValues {
 export const useAuth = () => {
   const { $apiFetch } = useNuxtApp()
   const apiFetch = $apiFetch as typeof $fetch
-  const { setToken, clearTokens } = useSecureStorage()
+  const { saveSessionToken, forgetSessionToken } = useSessionToken()
 
   const user = useState<CurrentUser | null>('auth:user', () => null)
   const userPermissions = useState<Permission[]>('perms:user', () => [])
@@ -119,7 +119,7 @@ export const useAuth = () => {
 
       const sessionToken = loginResponse.data.session_token
       if (isTauri() && sessionToken) {
-        await setToken('session_token', sessionToken)
+        saveSessionToken(sessionToken)
       }
 
       rememberSignedIn()
@@ -164,7 +164,7 @@ export const useAuth = () => {
     finally {
       user.value = null
       userPermissions.value = []
-      if (isTauri()) await clearTokens()
+      if (isTauri()) forgetSessionToken()
       isLoading.value = false
       toast.success(t('nav.header.signedOut'))
       await navigateTo('/login')

@@ -11,7 +11,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
 
   if (!user.value) {
     if (isTauri()) {
-      const sessionToken = await useSecureStorage().getToken('session_token')
+      const sessionToken = useSessionToken().readSessionToken()
       if (!sessionToken) return navigateTo('/login')
     }
 
