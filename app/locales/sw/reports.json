@@ -105,23 +105,23 @@
     "rankBy": "Panga kwa",
     "summary": {
       "title": "Ripoti ya mauzo",
-      "description": "Makusanyo, VAT, gharama na faida ghafi ya bidhaa zako, kamisheni ya winga peke yake, na jinsi wateja walivyolipa, ikilinganishwa na kipindi kilichopita."
+      "description": "Makusanyo, VAT, gharama na faida ghafi ya bidhaa zako, faida ya bidhaa za maduka mengine peke yake, na jinsi wateja walivyolipa, ikilinganishwa na kipindi kilichopita."
     },
     "daily": {
       "title": "Mauzo kwa siku",
-      "description": "Kila siku ya kipindi pamoja na mauzo, makusanyo, gharama na faida, na Ziada na winga pamoja na kamisheni yake zikiwepo. Urejeshaji unatolewa siku ulipofanyika."
+      "description": "Kila siku ya kipindi pamoja na mauzo, makusanyo, gharama na faida, na Ziada na faida ya bidhaa za maduka mengine zikiwepo. Urejeshaji unatolewa siku ulipofanyika."
     },
     "products": {
       "title": "Bidhaa zilizouzwa",
-      "description": "Idadi, makusanyo, gharama na faida ya kila bidhaa yako, zikipangwa unavyotaka. Winga ziko kwenye Winga na Ziada."
+      "description": "Idadi, makusanyo, gharama na faida ya kila bidhaa yako, zikipangwa unavyotaka. Jumla inalingana na Mauzo kwa siku. Bidhaa za maduka mengine ziko kwenye Maduka mengine na Ziada."
     },
     "staff": {
       "title": "Mauzo kwa mfanyakazi",
-      "description": "Idadi ya mauzo ya kila mtu na kiasi alichokusanya, pamoja na Ziada, winga na kamisheni ya winga yake."
+      "description": "Idadi ya mauzo ya kila mtu na kiasi alichokusanya, pamoja na Ziada, bidhaa za maduka mengine na faida yake."
     },
     "brkExtra": {
-      "title": "Winga na Ziada",
-      "description": "Kila mstari wa Ziada na winga pamoja na risiti na mfanyakazi, kwa hesabu ya jioni na malipo, pamoja na kamisheni ya winga iliyobaki."
+      "title": "Maduka mengine na Ziada",
+      "description": "Kila Ziada na kila bidhaa ya duka lingine, pamoja na risiti na mfanyakazi, unacholipa duka lingine na kinachobaki kwako. Itumie kwa hesabu ya jioni."
     },
     "refunds": {
       "title": "Urejeshaji wa pesa",
@@ -129,7 +129,7 @@
     },
     "shops": {
       "title": "Mauzo kwa duka",
-      "description": "Kila duka kando kwa kando: mauzo, makusanyo, VAT na faida, pamoja na kamisheni ya winga ikiwepo."
+      "description": "Kila duka kando kwa kando: mauzo, makusanyo, VAT na faida, pamoja na faida ya bidhaa za maduka mengine ikiwepo."
     },
     "stockOnHand": {
       "title": "Stoku iliyopo",

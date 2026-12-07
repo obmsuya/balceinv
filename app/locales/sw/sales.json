@@ -6,7 +6,7 @@
   "sendWaiting": "Tuma zinazosubiri kwa EFD",
   "receiptNumber": "Namba ya risiti",
   "cards": {
-    "brkLine": "Winga: {amount}",
+    "brkLine": "Bidhaa za maduka mengine: {amount}",
     "sales": "Mauzo",
     "takings": "Makusanyo",
     "taxIncluded": "Kodi iliyojumuishwa",
@@ -41,7 +41,7 @@
     "share": "Tuma",
     "cashierDiscount": "Punguzo la keshia −{amount}",
     "extraPerItem": "Ziada +{amount} kila moja",
-    "wingaShare": "Sehemu ya winga {amount}"
+    "wingaShare": "Lipa duka lingine {amount}"
   },
   "efd": {
     "sending": "Inatuma kwa EFD…"

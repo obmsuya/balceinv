@@ -140,21 +140,23 @@
     "apply": "Apply"
   },
   "winga": {
-    "badge": "Brk",
-    "addLine": "Add Brk line",
-    "title": "Brk line",
-    "description": "Something sold through the shop that is not your stock, like an item fetched from another shop. It counts in the total but takes nothing from stock.",
+    "badge": "Other shop",
+    "addLine": "Sell another shop's item",
+    "title": "Sell another shop's item",
+    "description": "For something you fetch from another shop and sell to your customer. It takes nothing from your stock.",
     "name": "What was sold",
     "namePlaceholder": "e.g. Phone case",
     "quantity": "Quantity",
-    "price": "Price each",
-    "share": "Brk share (optional)",
-    "sharePlaceholder": "Empty if the shop keeps it all",
-    "shareHelp": "The part paid out from this line, to the broker or the other shop. It counts as cost, so profit stays true.",
-    "shareTooHigh": "The share cannot be more than the line total",
-    "lineTotal": "Line total {amount}",
+    "price": "Customer pays (each)",
+    "share": "You pay the other shop",
+    "sharePlaceholder": "20,000",
+    "shareHelp": "The total for this line, not for each one. Type 0 if you pay nothing.",
+    "shareTooHigh": "You cannot pay the other shop more than the customer pays",
+    "lineTotal": "Customer pays {amount}",
+    "profit": "Your profit: {amount}",
+    "profitAfterVat": "Your profit after VAT: {amount}",
     "add": "Add to cart",
     "remove": "Remove {name}",
-    "shareShort": "Brk {amount}"
+    "shareShort": "pay other shop {amount}"
   }
 }
