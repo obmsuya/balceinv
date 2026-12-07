@@ -179,6 +179,7 @@
   "has_payments": "Cancel the payments on this invoice first",
   "cannot_convert": "This document cannot be turned into that",
   "try_again": "Someone saved at the same moment. Try again.",
+  "price_change_not_allowed": "You are not allowed to change selling prices",
   "winga_off": "Selling other shops' items is turned off. Turn it on in Settings → Features.",
   "invalid_winga_line": "Give the other shop's item a name, and do not pay the other shop more than the customer pays.",
   "empty_sale": "Add at least one item.",

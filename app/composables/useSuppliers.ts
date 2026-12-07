@@ -108,6 +108,7 @@ export interface PurchaseLine {
   unit_cost: number
   vat_amount: number
   line_total: number
+  selling_price: number
 }
 
 export interface Purchase {
@@ -170,6 +171,8 @@ export interface ArrivedRow {
   lastPaid: number | null
   quantityText: string
   costText: string
+  sellingPrice?: number | null
+  newPriceText?: string
 }
 
 export interface ArrivedDraftPayload {
@@ -210,7 +213,7 @@ export interface PurchaseFields {
   payment_reference: string | null
   note: string | null
   draft_id?: string | null
-  lines: Array<{ product_id: string; quantity: number; unit_cost: number }>
+  lines: Array<{ product_id: string; quantity: number; unit_cost: number; new_price?: number }>
 }
 
 export interface PaymentFields {
@@ -237,6 +240,7 @@ export interface OrderLine {
   cost_price: number
   quantity_ordered: number
   expected_unit_cost: number
+  selling_price: number
   quantity_received: number
   quantity_remaining: number
 }

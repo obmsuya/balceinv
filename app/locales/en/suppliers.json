@@ -81,7 +81,7 @@
   "arrived": {
     "title": "Stock arrived",
     "receiveTitle": "Receive order {number}",
-    "description": "The stock is added to the shop and the cost price is updated.",
+    "description": "The stock is added to the shop and the cost price is updated. The selling price changes only if you type a new one.",
     "supplier": "Supplier",
     "noSupplier": "No supplier",
     "invoiceNumber": "Invoice number (optional)",
@@ -93,6 +93,10 @@
     "lastPaid": "last paid {amount}",
     "quantity": "Quantity ({unit})",
     "costPerUnit": "Cost per unit ({currency})",
+    "sellingPriceNow": "Selling price now",
+    "newSellingPrice": "New selling price ({currency})",
+    "newSellingPricePlaceholder": "Empty to keep",
+    "belowCost": "The selling price is lower than what you paid",
     "remove": "Remove {product}",
     "vatQuestion": "VAT on this invoice",
     "vatNone": "No VAT",
@@ -112,6 +116,7 @@
     "save": "Save stock",
     "errors": {
       "noProducts": "Add at least one product",
+      "badNewPrice": "Check the new selling price for {product}",
       "badLine": "Check the quantity and cost for {product}",
       "badPaid": "The amount paid cannot be more than the total"
     },
