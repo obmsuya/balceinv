@@ -121,11 +121,12 @@
       "badPrice": "Weka bei kwa mstari {line}",
       "dueBeforeIssue": "Tarehe ya kulipa haiwezi kuwa kabla ya tarehe ya hati",
       "chooseSupplier": "Chagua msambazaji kwanza",
-      "badShare": "Sehemu ya winga kwenye mstari {line} ni zaidi ya mstari"
+      "noShare": "Kwenye mstari {line}, andika unacholipa duka lingine. Andika 0 kama hulipi kitu.",
+      "badShare": "Kwenye mstari {line} unalipa duka lingine zaidi ya anacholipa mteja"
     },
     "chooseSupplier": "Chagua msambazaji",
     "pricesLocked": "Bei za bidhaa zinatoka kwenye bidhaa zako. Zibadilishe kwa Punguzo au Ziada.",
-    "brkHint": "Si stoku wala mauzo yako. Kamisheni ya winga pekee inahesabiwa kama faida.",
+    "brkHint": "Ni ya duka lingine, si stoku yako. Kinachobaki kwako tu ndicho kinahesabiwa kama faida.",
     "lineNumber": "Mstari {line}"
   },
   "preview": {
@@ -235,7 +236,7 @@
   },
   "fromOrder": {
     "title": "Jaza kutoka kwenye oda",
-    "description": "Chagua oda. Mteja wake, bidhaa, Punguzo, Ziada na mistari ya winga vitajaza hati hii.",
+    "description": "Chagua oda. Mteja wake, bidhaa, Punguzo, Ziada na bidhaa za maduka mengine vitajaza hati hii.",
     "search": "Tafuta kwa namba ya oda au mteja",
     "none": "Hakuna oda hapa",
     "lines": "mistari {count}",

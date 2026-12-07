@@ -59,8 +59,8 @@ names. Add a row here before inventing a new term.
 | variant (size, colour) | aina | |
 | add-on | nyongeza | |
 | extra (price added on a till line) | ziada | nyongeza (that is an add-on) |
-| Brk (brokerage line: sold through the shop, not our stock; English shows "Brk") | winga | dalali, wakala, Brk |
-| Brk commission (Brk price less VAT less the share paid out) | kamisheni ya winga | faida ya winga, ada |
+| another shop's item (fetched from another shop and sold here, not our stock; called winga in the code) | bidhaa ya duka lingine | winga, dalali, wakala, Brk |
+| profit from other shops' items (what the customer pays less VAT less what the other shop is paid) | faida ya bidhaa za maduka mengine | kamisheni ya winga, ada |
 | reset code (password) | namba ya kubadili nenosiri | |
 | barcode | msimbopau | |
 | SKU | SKU | |

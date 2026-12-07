@@ -110,9 +110,9 @@ const rowPrice = (row: EditorRow): number | null => {
   const price = inputTextToMinor(row.priceText)
   return price == null || Number.isNaN(price) ? null : price
 }
-const rowShare = (row: EditorRow): number => {
+const rowShare = (row: EditorRow): number | null => {
   const share = inputTextToMinor(row.shareText)
-  return share == null || Number.isNaN(share) ? 0 : share
+  return share == null || Number.isNaN(share) ? null : share
 }
 const listPriceOf = (row: EditorRow): number => (row.kind === 'product' ? row.listPrice ?? 0 : rowPrice(row) ?? 0)
 const extraEach = (row: EditorRow): number => {
@@ -162,7 +162,7 @@ const rowFromLine = (line: InvoiceLine): EditorRow => {
     priceText: rowKind === 'product' ? '' : minorToInputText(listPrice),
     extra: amountEach(line.extra_unit_amount, 1),
     discount: amountEach(line.discount_amount, line.quantity),
-    shareText: line.winga_share ? minorToInputText(line.winga_share) : '',
+    shareText: line.is_winga ? minorToInputText(line.winga_share ?? 0) : '',
   }
 }
 
@@ -198,7 +198,7 @@ const fillFromOrder = (order: Order) => {
     description: wingaLine.name,
     quantityText: String(wingaLine.quantity),
     priceText: minorToInputText(wingaLine.unit_price),
-    shareText: wingaLine.winga_share ? minorToInputText(wingaLine.winga_share) : '',
+    shareText: minorToInputText(wingaLine.winga_share),
   }))
   rows.value = [...orderRows, ...brkRows]
   toast.success(t('invoices.fromOrder.filled', { number: order.number }))
@@ -261,7 +261,7 @@ const addBrkLine = (wingaLine: WingaLineInput) => {
     description: wingaLine.name,
     quantityText: String(wingaLine.quantity),
     priceText: minorToInputText(wingaLine.unit_price),
-    shareText: wingaLine.winga_share ? minorToInputText(wingaLine.winga_share) : '',
+    shareText: minorToInputText(wingaLine.winga_share),
   })
 }
 
@@ -296,7 +296,12 @@ const validLines = (): InvoiceLineInput[] | null => {
       toast.error(t('invoices.editor.errors.badPrice', { line: lineNumber }))
       return null
     }
-    if (row.kind === 'brk' && rowShare(row) > rowTotal(row)) {
+    const share = rowShare(row)
+    if (row.kind === 'brk' && share === null && !isDeliveryNote.value) {
+      toast.error(t('invoices.editor.errors.noShare', { line: lineNumber }))
+      return null
+    }
+    if (row.kind === 'brk' && (share ?? 0) > rowTotal(row)) {
       toast.error(t('invoices.editor.errors.badShare', { line: lineNumber }))
       return null
     }
@@ -309,7 +314,7 @@ const validLines = (): InvoiceLineInput[] | null => {
       discount: isDeliveryNote.value || row.kind === 'brk' ? undefined : row.discount ?? undefined,
       extra: isDeliveryNote.value || row.kind === 'brk' ? undefined : row.extra ?? undefined,
       is_winga: row.kind === 'brk' || undefined,
-      winga_share: row.kind === 'brk' ? rowShare(row) : undefined,
+      winga_share: row.kind === 'brk' ? share ?? 0 : undefined,
     })
   }
   if (dueDate.value && issueDate.value && dueDate.value < issueDate.value) {

@@ -140,21 +140,23 @@
     "apply": "Weka"
   },
   "winga": {
-    "badge": "Winga",
-    "addLine": "Ongeza mstari wa winga",
-    "title": "Mstari wa winga",
-    "description": "Kitu kilichouzwa kupitia duka ambacho si stoku yako, kama bidhaa iliyochukuliwa duka lingine. Kinahesabiwa kwenye jumla lakini hakipunguzi stoku.",
+    "badge": "Duka lingine",
+    "addLine": "Uza bidhaa ya duka lingine",
+    "title": "Uza bidhaa ya duka lingine",
+    "description": "Kwa kitu unachochukua duka lingine na kumuuzia mteja wako. Hakipunguzi stoku yako.",
     "name": "Kilichouzwa",
     "namePlaceholder": "mf. Kava la simu",
     "quantity": "Idadi",
-    "price": "Bei ya kimoja",
-    "share": "Sehemu ya winga (si lazima)",
-    "sharePlaceholder": "Acha wazi kama duka linabaki na yote",
-    "shareHelp": "Kiasi kinacholipwa kutoka kwenye mstari huu, kwa winga au duka lingine. Kinahesabiwa kama gharama, hivyo faida inabaki sahihi.",
-    "shareTooHigh": "Sehemu haiwezi kuzidi jumla ya mstari",
-    "lineTotal": "Jumla ya mstari {amount}",
+    "price": "Mteja analipa (kila kimoja)",
+    "share": "Unalipa duka lingine",
+    "sharePlaceholder": "20,000",
+    "shareHelp": "Jumla ya mstari huu, si ya kila kimoja. Andika 0 kama hulipi kitu.",
+    "shareTooHigh": "Huwezi kulipa duka lingine zaidi ya anacholipa mteja",
+    "lineTotal": "Mteja analipa {amount}",
+    "profit": "Faida yako: {amount}",
+    "profitAfterVat": "Faida yako baada ya VAT: {amount}",
     "add": "Weka kwenye kikapu",
     "remove": "Ondoa {name}",
-    "shareShort": "winga {amount}"
+    "shareShort": "lipa duka lingine {amount}"
   }
 }

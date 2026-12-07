@@ -84,11 +84,11 @@
   },
   "help": {
     "extraTitle": "Extra",
-    "extraText": "Raises this line's price, for example in a busy market or when someone brought the customer. The customer pays it, and Reports → Brk and Extra lists it.",
-    "brkTitle": "Brk line",
-    "brkText": "Brk (brokerage) records something sold through the shop that is not your stock, like an item fetched from another shop. It takes nothing from stock, and the customer sees only the item name.",
-    "brkShareTitle": "Brk share",
-    "brkShareText": "The part of this line that is paid out, to the broker or the other shop. What is left after VAT is your Brk commission, and both show in Reports → Brk and Extra for the evening count."
+    "extraText": "Raises this line's price, for example in a busy market or when someone brought the customer. The customer pays it, and Reports → Other shops and Extra lists it.",
+    "brkTitle": "Another shop's item",
+    "brkText": "Use this when a customer wants something you do not have, and you fetch it from another shop and sell it. It takes nothing from your stock, and the customer sees only the item name.",
+    "brkShareTitle": "What you pay the other shop",
+    "brkShareText": "Example: the customer pays 25,000 and you pay the other shop 20,000. Your profit is 5,000. Reports count only the 5,000 as profit, not the 25,000."
   },
   "language": {
     "label": "Language",

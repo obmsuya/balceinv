@@ -208,8 +208,8 @@
       "ordersHelp": "Pokea oda na malipo ya awali, weka stoku pembeni, kisha kamilisha mauzo mteja anapochukua.",
       "invoices": "Ankara na nukuu za bei",
       "invoicesHelp": "Tuma ankara zenye nembo yako, ankara za awali, nukuu za bei na hati za kupokelea, na fuatilia kinachodaiwa. Inahitaji Wateja au Wasambazaji kuwashwa.",
-      "winga": "Mistari ya winga",
-      "wingaHelp": "Winga inaruhusu kaunta na oda za wateja kuandika mstari wa kitu ambacho si stoku yako. Unahesabiwa kwenye pesa zilizopokelewa lakini si kwenye mauzo yako, haupunguzi stoku, na kamisheni ya winga pekee (bei bila VAT, toa sehemu ya winga) inahesabiwa kama faida. Mteja anaona jina la kitu tu."
+      "winga": "Uza bidhaa za maduka mengine",
+      "wingaHelp": "Wafanyakazi wanaweza kuuza kitu unachochukua duka lingine, kwenye kaunta, oda za wateja na ankara. Wanaandika anacholipa mteja na unacholipa duka lingine. Haipunguzi stoku yako, na kinachobaki kwako tu ndicho kinahesabiwa kama faida. Mteja anaona jina la kitu tu."
     },
     "accounting": {
       "title": "Uhasibu",

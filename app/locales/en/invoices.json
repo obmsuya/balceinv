@@ -121,11 +121,12 @@
       "badPrice": "Enter a price for line {line}",
       "dueBeforeIssue": "The due date cannot be before the date",
       "chooseSupplier": "Choose a supplier first",
-      "badShare": "The Brk share on line {line} is more than the line"
+      "noShare": "On line {line}, type what you pay the other shop. Type 0 if you pay nothing.",
+      "badShare": "On line {line} you pay the other shop more than the customer pays"
     },
     "chooseSupplier": "Choose a supplier",
     "pricesLocked": "Product prices come from your products. Change them with Discount or Extra.",
-    "brkHint": "Not your stock or your sales. Only the Brk commission counts as profit.",
+    "brkHint": "From another shop, so not your stock. Only what you keep counts as profit.",
     "lineNumber": "Line {line}"
   },
   "preview": {
@@ -235,7 +236,7 @@
   },
   "fromOrder": {
     "title": "Fill from a saved order",
-    "description": "Pick an order. Its customer, items, Discount, Extra and Brk lines fill this document.",
+    "description": "Pick an order. Its customer, items, Discount, Extra and other shops' items fill this document.",
     "search": "Search by order number or customer",
     "none": "No orders here",
     "lines": "{count} lines",

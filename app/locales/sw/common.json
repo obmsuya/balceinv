@@ -84,11 +84,11 @@
   },
   "help": {
     "extraTitle": "Ziada",
-    "extraText": "Inaongeza bei ya mstari huu, kwa mfano soko likiwa na wateja wengi au mtu akileta mteja. Mteja analipa, na inaonekana kwenye Ripoti → Winga na Ziada.",
-    "brkTitle": "Mstari wa winga",
-    "brkText": "Winga ni kitu kilichouzwa kupitia duka ambacho si stoku yako, kama bidhaa iliyochukuliwa duka lingine. Haipunguzi stoku, na mteja anaona jina la kitu tu.",
-    "brkShareTitle": "Sehemu ya winga",
-    "brkShareText": "Sehemu ya mstari huu inayolipwa, kwa winga au duka lingine. Kinachobaki baada ya VAT ni kamisheni yako ya winga, na vyote vinaonekana kwenye Ripoti → Winga na Ziada kwa hesabu ya jioni."
+    "extraText": "Inaongeza bei ya mstari huu, kwa mfano soko likiwa na wateja wengi au mtu akileta mteja. Mteja analipa, na inaonekana kwenye Ripoti → Maduka mengine na Ziada.",
+    "brkTitle": "Bidhaa ya duka lingine",
+    "brkText": "Tumia hii mteja anapotaka kitu ambacho huna, ukakichukua duka lingine na kukiuza. Haipunguzi stoku yako, na mteja anaona jina la kitu tu.",
+    "brkShareTitle": "Unacholipa duka lingine",
+    "brkShareText": "Mfano: mteja analipa 25,000 na unalipa duka lingine 20,000. Faida yako ni 5,000. Ripoti zinahesabu 5,000 tu kama faida, si 25,000."
   },
   "language": {
     "label": "Lugha",

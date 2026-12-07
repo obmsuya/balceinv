@@ -208,8 +208,8 @@
       "ordersHelp": "Take an order with a deposit, keep the stock aside, and finish the sale when they collect.",
       "invoices": "Invoices and quotations",
       "invoicesHelp": "Send branded invoices, proforma invoices, quotations and delivery notes, and track what is still owed. Needs Customers or Suppliers on.",
-      "winga": "Brk lines",
-      "wingaHelp": "Brk (brokerage) lets the till and customer orders take a typed line for something that is not your stock. It counts in the cash taken but not in your sales, takes nothing from stock, and only the Brk commission (the price less VAT less the Brk share) counts as profit. Customers see only the item name."
+      "winga": "Sell other shops' items",
+      "wingaHelp": "Staff can sell something you fetch from another shop, at the till, in customer orders and on invoices. They type what the customer pays and what you pay the other shop. It takes nothing from your stock, and only what you keep counts as profit. Customers see only the item name."
     },
     "accounting": {
       "title": "Accounting",

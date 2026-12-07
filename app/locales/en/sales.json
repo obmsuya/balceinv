@@ -6,7 +6,7 @@
   "sendWaiting": "Send waiting to EFD",
   "receiptNumber": "Receipt number",
   "cards": {
-    "brkLine": "Brk: {amount}",
+    "brkLine": "Other shops' items: {amount}",
     "sales": "Sales",
     "takings": "Takings",
     "taxIncluded": "Tax included",
@@ -41,7 +41,7 @@
     "share": "Share",
     "cashierDiscount": "Cashier discount −{amount}",
     "extraPerItem": "Extra +{amount} each",
-    "wingaShare": "Brk share {amount}"
+    "wingaShare": "Pay other shop {amount}"
   },
   "efd": {
     "sending": "Sending to EFD…"
