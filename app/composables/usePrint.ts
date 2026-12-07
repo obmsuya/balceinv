@@ -58,14 +58,25 @@ export const usePrint = () => {
         title: t('receipt.receipt'),
         width: 420,
         height: 720,
-        center: true,
+        x: 24,
+        y: 24,
         focus: true,
         alwaysOnTop: true,
       })
       receiptWindow.once('tauri://created', () => receiptWindow.setFocus())
       return
     }
-    window.open(receiptUrl, '_blank', 'width=420,height=720')?.focus()
+    window.open(receiptUrl, '_blank', 'noopener,width=420,height=720,left=24,top=24')
+  }
+
+  const closeReceiptWindow = async (): Promise<void> => {
+    if (!isTauri()) {
+      window.close()
+      return
+    }
+    const { getCurrentWindow } = await import('@tauri-apps/api/window')
+    const receiptWindow = getCurrentWindow()
+    if (receiptWindow.label.startsWith('receipt-')) await receiptWindow.close()
   }
 
   const printSaleReceipt = async (saleId: string, openDrawer = false): Promise<void> => {
@@ -143,6 +154,7 @@ export const usePrint = () => {
     printReceipt,
     printSaleReceipt,
     openBrowserReceipt,
+    closeReceiptWindow,
     fetchDevices,
     testPrint,
   }

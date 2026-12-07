@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Printer } from 'lucide-vue-next'
+import { Printer, X } from 'lucide-vue-next'
 import QRCode from 'qrcode'
 import { Button } from '@/components/ui/button'
 import { paidAtCounter, type SaleReceipt } from '@/composables/useSales'
@@ -12,6 +12,7 @@ definePageMeta({ layout: false })
 const route = useRoute()
 const { t } = useI18n()
 const { fetchReceipt } = useSales()
+const { closeReceiptWindow } = usePrint()
 
 const fiscalWaitAttempts = 4
 
@@ -43,7 +44,16 @@ const soldAt = computed(() => receipt.value ? new Intl.DateTimeFormat(receiptInt
 const depositPayments = computed(() => receipt.value?.sale.deposit_payments ?? [])
 const paidPayments = computed(() => receipt.value ? paidAtCounter(receipt.value.sale).filter(payment => payment.method !== 'credit') : [])
 
+const opensToPrint = route.query.print === '1'
+const isPhone = /Android|iPhone|iPad/i.test(navigator.userAgent)
+const closesAfterPrinting = opensToPrint && !isPhone
+
 const printNow = () => window.print()
+
+onMounted(() => {
+  if (closesAfterPrinting) window.addEventListener('afterprint', closeReceiptWindow)
+})
+onUnmounted(() => window.removeEventListener('afterprint', closeReceiptWindow))
 
 const loadReceipt = async (willPrint: boolean) => {
   const saleId = String(route.params.id)
@@ -60,9 +70,9 @@ const loadReceipt = async (willPrint: boolean) => {
 
 onMounted(async () => {
   try {
-    await loadReceipt(route.query.print === '1')
+    await loadReceipt(opensToPrint)
     useHead({ title: `${label('receipt')} ${receipt.value.sale.receipt_number}` })
-    if (route.query.print === '1') {
+    if (opensToPrint) {
       await nextTick()
       await new Promise(resolve => setTimeout(resolve, 300))
       printNow()
@@ -75,8 +85,9 @@ onMounted(async () => {
 
 <template>
   <div class="min-h-screen bg-muted/40 py-6 print:bg-white print:py-0">
-    <div class="mx-auto mb-4 flex justify-center print:hidden">
+    <div class="mx-auto mb-4 flex justify-center gap-2 print:hidden">
       <Button v-if="receipt" @click="printNow"><Printer /> {{ t('common.actions.print') }}</Button>
+      <Button v-if="opensToPrint" variant="outline" @click="closeReceiptWindow"><X /> {{ t('common.actions.close') }}</Button>
     </div>
     <p v-if="loadError" class="text-center text-sm text-destructive">{{ loadError }}</p>
     <article
