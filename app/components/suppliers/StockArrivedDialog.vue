@@ -117,6 +117,8 @@ const fillFromPurchase = (purchase: Purchase) => {
     lastPaid: null,
     quantityText: String(purchaseLine.quantity),
     costText: minorToInputText(typedCost(purchase, purchaseLine)),
+    sellingPrice: purchaseLine.selling_price,
+    newPriceText: '',
   }))
 }
 
@@ -179,6 +181,8 @@ watch(open, async isOpen => {
       lastPaid: null,
       quantityText: String(orderLine.quantity_remaining),
       costText: minorToInputText(orderLine.expected_unit_cost || orderLine.cost_price),
+      sellingPrice: orderLine.selling_price,
+      newPriceText: '',
     }))
   if (props.editPurchase) fillFromPurchase(props.editPurchase)
   else if (props.draft) fillFromDraft(props.draft.payload)
@@ -196,6 +200,8 @@ const addRow = async (level: StockLevel) => {
     lastPaid: null,
     quantityText: '1',
     costText: level.cost_price ? minorToInputText(level.cost_price) : '',
+    sellingPrice: level.price,
+    newPriceText: '',
   }
   rows.value.push(newRow)
   const rememberedCost = await lastCost(level.product_id, hasSupplier.value ? supplierChoice.value : null)
@@ -213,6 +219,22 @@ const rowQuantity = (row: ArrivedRow): number | null => {
 const rowCost = (row: ArrivedRow): number | null => {
   const unitCost = inputTextToMinor(row.costText)
   return unitCost == null || Number.isNaN(unitCost) ? null : unitCost
+}
+
+const canChangePrices = computed(() => canEdit('products'))
+
+const rowNewPrice = (row: ArrivedRow): number | null => (canChangePrices.value ? inputTextToMinor(row.newPriceText ?? '') : null)
+
+const hasBadNewPrice = (row: ArrivedRow): boolean => {
+  const newPrice = rowNewPrice(row)
+  return newPrice != null && !(newPrice > 0)
+}
+
+const unitCostWithVat = (row: ArrivedRow): number => lineAmounts(row).total / (rowQuantity(row) ?? 1)
+
+const sellsBelowCost = (row: ArrivedRow): boolean => {
+  const priceAfterSaving = rowNewPrice(row) ?? row.sellingPrice
+  return priceAfterSaving != null && priceAfterSaving > 0 && rowCost(row) != null && priceAfterSaving < unitCostWithVat(row)
 }
 
 const lineAmounts = (row: ArrivedRow) => {
@@ -264,6 +286,11 @@ const submit = async () => {
     toast.error(t('suppliers.arrived.errors.badLine', { product: badRow.label }))
     return
   }
+  const badPriceRow = rows.value.find(hasBadNewPrice)
+  if (badPriceRow) {
+    toast.error(t('suppliers.arrived.errors.badNewPrice', { product: badPriceRow.label }))
+    return
+  }
   if (!isEditing.value && (Number.isNaN(paidNow.value) || paidNow.value > totals.value.total)) {
     toast.error(t('suppliers.arrived.errors.badPaid'))
     return
@@ -283,7 +310,7 @@ const submit = async () => {
       payment_reference: paymentReference.value.trim() || null,
       note: note.value.trim() || null,
       draft_id: draftId.value,
-      lines: rows.value.map(row => ({ product_id: row.productId, quantity: rowQuantity(row)!, unit_cost: rowCost(row)! })),
+      lines: rows.value.map(row => ({ product_id: row.productId, quantity: rowQuantity(row)!, unit_cost: rowCost(row)!, new_price: rowNewPrice(row) ?? undefined })),
   }
   try {
     const purchase = props.editPurchase
@@ -382,7 +409,16 @@ const onSavedDetailsChanged = () => {
               <Label :for="`arrived-cost-${rowIndex}`" class="text-xs text-muted-foreground">{{ t('suppliers.arrived.costPerUnit', { currency: currencyCode() }) }}</Label>
               <MoneyInput :id="`arrived-cost-${rowIndex}`" v-model="row.costText" />
             </div>
+            <div v-if="row.sellingPrice != null" class="flex flex-col justify-center gap-1">
+              <p class="text-xs text-muted-foreground">{{ t('suppliers.arrived.sellingPriceNow') }}</p>
+              <p class="text-sm font-medium tabular-nums">{{ formatMoney(row.sellingPrice) }}</p>
+            </div>
+            <div v-if="canChangePrices" class="flex flex-col gap-1">
+              <Label :for="`arrived-price-${rowIndex}`" class="text-xs text-muted-foreground">{{ t('suppliers.arrived.newSellingPrice', { currency: currencyCode() }) }}</Label>
+              <MoneyInput :id="`arrived-price-${rowIndex}`" v-model="row.newPriceText" :placeholder="t('suppliers.arrived.newSellingPricePlaceholder')" />
+            </div>
           </div>
+          <p v-if="sellsBelowCost(row)" class="text-xs text-amber-700 dark:text-amber-400">{{ t('suppliers.arrived.belowCost') }}</p>
         </div>
 
         <div v-if="vatOn" class="flex flex-col gap-1.5">

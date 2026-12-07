@@ -81,7 +81,7 @@
   "arrived": {
     "title": "Stoku imefika",
     "receiveTitle": "Pokea oda {number}",
-    "description": "Stoku inaongezwa dukani na bei ya kununua inasasishwa.",
+    "description": "Stoku inaongezwa dukani na bei ya kununua inasasishwa. Bei ya kuuza inabadilika tu ukiandika mpya.",
     "supplier": "Msambazaji",
     "noSupplier": "Bila msambazaji",
     "invoiceNumber": "Namba ya ankara (si lazima)",
@@ -93,6 +93,10 @@
     "lastPaid": "ulilipa mara ya mwisho {amount}",
     "quantity": "Idadi ({unit})",
     "costPerUnit": "Bei ya kununua kwa kimoja ({currency})",
+    "sellingPriceNow": "Bei ya kuuza sasa",
+    "newSellingPrice": "Bei mpya ya kuuza ({currency})",
+    "newSellingPricePlaceholder": "Acha wazi ibaki",
+    "belowCost": "Bei ya kuuza ni ndogo kuliko uliyonunulia",
     "remove": "Ondoa {product}",
     "vatQuestion": "VAT kwenye ankara hii",
     "vatNone": "Hakuna VAT",
@@ -112,6 +116,7 @@
     "save": "Hifadhi stoku",
     "errors": {
       "noProducts": "Ongeza angalau bidhaa moja",
+      "badNewPrice": "Angalia bei mpya ya kuuza ya {product}",
       "badLine": "Angalia idadi na bei ya {product}",
       "badPaid": "Kiasi ulicholipa hakiwezi kuzidi jumla"
     },

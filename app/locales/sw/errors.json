@@ -179,6 +179,7 @@
   "has_payments": "Ghairi malipo ya ankara hii kwanza",
   "cannot_convert": "Hati hii haiwezi kubadilishwa kuwa hiyo",
   "try_again": "Mtu mwingine amehifadhi wakati huo huo. Jaribu tena.",
+  "price_change_not_allowed": "Huna ruhusa ya kubadilisha bei za kuuza",
   "winga_off": "Kuuza bidhaa za maduka mengine kumezimwa. Kuwashe kwenye Mipangilio → Vipengele.",
   "invalid_winga_line": "Ipe bidhaa ya duka lingine jina, na usilipe duka lingine zaidi ya anacholipa mteja.",
   "empty_sale": "Ongeza angalau bidhaa moja.",
