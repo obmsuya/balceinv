@@ -20,7 +20,9 @@
     "empty": "Hakuna mauzo katika kipindi hiki.",
     "shop": "Duka"
   },
+  "enteredLaterBadge": "Yaliingizwa baadaye",
   "details": {
+    "enteredLater": "Yaliingizwa baadaye: {name} alirekodi mauzo haya {date}",
     "title": "Mauzo",
     "wholesale": "Bei ya jumla",
     "beforeDiscounts": "Kabla ya punguzo",

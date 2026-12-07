@@ -16,21 +16,23 @@ import type { CartAddon } from '@/composables/useCart'
 import type { Product } from '@/composables/useProducts'
 import type { PaymentInput, Sale, SaleFiscal, TillOptions } from '@/composables/useSales'
 import { fiscalStatusLabel } from '@/composables/useSales'
+import { calendarDay } from '@/composables/useSuppliers'
 import { formatMoney } from '~/utils/money'
-import { apiErrorMessage } from '~/utils/i18n'
+import { apiErrorMessage, formatDate } from '~/utils/i18n'
 
 const allCategories = ''
 const efdRetryMilliseconds = 5 * 60 * 1000
 
 const { products, totalProducts, categories, loading, fetchProducts, fetchCategories, lookupProduct } = useProducts()
 const { fetchActiveAddons } = useAddons()
-const { activeSlot, activeSlotIndex, unitCount, slotUnitCounts, loadCarts, addLine, clearActive, restoreSlot, takeMultiplier, checkoutReference } = useCart()
+const { activeSlot, activeSlotIndex, unitCount, slotUnitCounts, loadCarts, addLine, clearActive, restoreSlot, takeMultiplier, checkoutReference, saleDay } = useCart()
 const heldCartCount = computed(() => slotUnitCounts.value.filter((count, slotIndex) => count > 0 && slotIndex !== activeSlotIndex.value).length)
 const { createSale, saving, fetchTillOptions, sendToEfd, sendWaitingToEfd, downloadingDocument, downloadSaleDocument, shareSaleReceipt } = useSales()
 const { publish: publishToDisplay, openDisplay } = useCustomerDisplay()
 const { user } = useAuth()
 const { t } = useI18n()
 const { customersOn } = useFeatures()
+const { hasPermission } = usePermissions()
 const { quote, quoteError, quoting, cartItems, wingaItems, linePrices, total, isExact, shortLineCount, requestQuote, settleQuote } = useTillQuote()
 
 const searchText = ref('')
@@ -54,6 +56,8 @@ const sendingFiscal = ref(false)
 let efdRetryTimer: ReturnType<typeof setInterval> | null = null
 
 const numpadEnabled = computed(() => tillOptions.value?.numpad_enabled ?? false)
+const canChooseDay = computed(() => tillOptions.value?.efd_enabled === false && hasPermission('past_sales', 'create'))
+const pastSaleDay = computed(() => (canChooseDay.value ? saleDay.value : ''))
 const saleCustomer = computed(() => (customersOn.value ? activeSlot.value.customer ?? null : null))
 const customerDisplayEnabled = computed(() => tillOptions.value?.customer_display_enabled ?? false)
 
@@ -156,7 +160,7 @@ const startPayment = async () => {
 const completeSale = async (payments: PaymentInput[]) => {
   const clientRef = checkoutReference()
   try {
-    const sale = await createSale(clientRef, cartItems.value, payments, activeSlot.value.note.trim() || null, saleCustomer.value?.id ?? null, wingaItems.value)
+    const sale = await createSale(clientRef, cartItems.value, payments, activeSlot.value.note.trim() || null, saleCustomer.value?.id ?? null, wingaItems.value, pastSaleDay.value)
     showPayment.value = false
     clearActive()
     saleFiscal.value = sale.fiscal
@@ -337,6 +341,8 @@ onBeforeUnmount(() => {
         :short-line-count="shortLineCount"
         :preparing-payment="preparingPayment"
         :numpad-enabled="numpadEnabled"
+        :can-choose-day="canChooseDay"
+        :past-sale-day="pastSaleDay"
         @pay="startPayment"
         @clear="clearCart"
       />
@@ -368,13 +374,15 @@ onBeforeUnmount(() => {
           :short-line-count="shortLineCount"
           :preparing-payment="preparingPayment"
           :numpad-enabled="numpadEnabled"
-            @pay="startPayment"
+          :can-choose-day="canChooseDay"
+          :past-sale-day="pastSaleDay"
+          @pay="startPayment"
           @clear="clearCart"
         />
       </SheetContent>
     </Sheet>
 
-    <PaymentDialog v-model:open="showPayment" :total="quote?.total ?? 0" :saving="saving" :numpad-enabled="numpadEnabled" :customer="saleCustomer" @pay="completeSale" />
+    <PaymentDialog v-model:open="showPayment" :total="quote?.total ?? 0" :saving="saving" :numpad-enabled="numpadEnabled" :customer="saleCustomer" :past-sale-day="pastSaleDay" @pay="completeSale" />
     <VariantPicker v-model:open="showVariants" :parent="variantParent" @pick="variant => chooseProduct(variant, pendingQuantity, false)" />
     <AddonPicker v-model:open="showAddons" :product-name="addonProduct?.name ?? ''" :addons="addonChoices" @confirm="addons => addonProduct && putInCart(addonProduct, addons, pendingQuantity)" />
 
@@ -385,6 +393,9 @@ onBeforeUnmount(() => {
           <DialogTitle>{{ t('pos.complete.title') }}</DialogTitle>
           <DialogDescription>{{ t('pos.complete.description', { number: completedSale?.receipt_number ?? '', total: formatMoney(completedSale?.total ?? 0) }) }}</DialogDescription>
         </DialogHeader>
+        <p v-if="completedSale?.entered_at" class="rounded-lg bg-amber-500/15 px-3 py-2 text-center text-sm font-medium text-amber-900 dark:text-amber-200">
+          {{ t('pos.saleDay.savedOn', { date: formatDate(completedSale.created_at, { dateStyle: 'full' }) }) }}
+        </p>
         <div v-if="completedSale" class="flex flex-col items-center gap-1 rounded-xl bg-muted/50 py-4">
           <span class="text-sm text-muted-foreground">{{ t('pos.complete.changeToGive') }}</span>
           <span class="text-4xl font-bold tabular-nums">{{ formatMoney(completedSale.change_given) }}</span>

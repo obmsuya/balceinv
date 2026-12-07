@@ -90,6 +90,7 @@ export const useCart = () => {
   const lastAddedKey = useState<string | null>('pos:last-added', () => null)
   const selectedKey = useState<string | null>('pos:selected-line', () => null)
   const numpadBuffer = useState<string>('pos:numpad-buffer', () => '')
+  const saleDay = useState<string>('pos:sale-day', () => '')
 
   const activeSlot = computed(() => slots.value[activeSlotIndex.value]!)
   const unitsIn = (slot: CartSlot) => slot.lines.reduce((sum, line) => sum + line.quantity, 0)
@@ -179,6 +180,12 @@ export const useCart = () => {
     touch()
   }
 
+  const setSaleDay = (chosenDay: string) => {
+    saleDay.value = chosenDay
+    for (const slot of slots.value) slot.clientRef = null
+    persist()
+  }
+
   const selectSlot = (slotIndex: number) => {
     activeSlotIndex.value = slotIndex
     selectedKey.value = null
@@ -205,6 +212,7 @@ export const useCart = () => {
     lastAddedKey,
     selectedKey,
     numpadBuffer,
+    saleDay,
     unitCount,
     slotUnitCounts,
     loadCarts,
@@ -219,6 +227,7 @@ export const useCart = () => {
     restoreSlot,
     setNote,
     setCustomer,
+    setSaleDay,
     selectSlot,
     takeMultiplier,
     checkoutReference,

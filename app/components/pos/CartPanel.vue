@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { Grid3x3, Handshake, LoaderCircle, Minus, NotebookPen, Plus, ShoppingCart, Trash2, TriangleAlert, UserPlus, UserRound, X } from 'lucide-vue-next'
+import { CalendarClock, Grid3x3, Handshake, LoaderCircle, Minus, NotebookPen, Plus, ShoppingCart, Trash2, TriangleAlert, UserPlus, UserRound, X } from 'lucide-vue-next'
 import CustomerPicker from '@/components/customers/CustomerPicker.vue'
 import NumberPad from '@/components/pos/NumberPad.vue'
 import LineDiscountPopover from '@/components/pos/LineDiscountPopover.vue'
 import HelpTip from '@/components/HelpTip.vue'
 import LineExtraPopover from '@/components/pos/LineExtraPopover.vue'
+import SaleDayPicker from '@/components/pos/SaleDayPicker.vue'
 import WingaLineDialog from '@/components/pos/WingaLineDialog.vue'
 import type { NumberPadKey } from '@/components/pos/NumberPad.vue'
 import { Badge } from '@/components/ui/badge'
@@ -13,6 +14,8 @@ import { Textarea } from '@/components/ui/textarea'
 import type { LinePrice } from '@/composables/useTillQuote'
 import type { SaleQuote } from '@/composables/useSales'
 import { cartSlotCount } from '@/composables/useCart'
+import { calendarDay } from '@/composables/useSuppliers'
+import { formatDate } from '~/utils/i18n'
 import { formatMoney } from '~/utils/money'
 
 const props = defineProps<{
@@ -24,6 +27,8 @@ const props = defineProps<{
   shortLineCount: number
   preparingPayment: boolean
   numpadEnabled: boolean
+  canChooseDay: boolean
+  pastSaleDay: string
 }>()
 const emit = defineEmits<{ pay: []; clear: [] }>()
 
@@ -42,6 +47,7 @@ const {
   removeWingaLine,
   setNote,
   setCustomer,
+  setSaleDay,
   selectSlot,
 } = useCart()
 const { t, formatNumber } = useI18n()
@@ -185,8 +191,14 @@ watch(activeSlotIndex, () => {
       </Button>
     </div>
 
-    <div v-if="customersOn" class="flex items-center gap-2 border-b px-3 py-1.5">
-      <template v-if="activeSlot.customer">
+    <div v-if="pastSaleDay" class="flex items-center gap-2 border-b border-amber-500/40 bg-amber-500/15 px-3 py-2 text-sm text-amber-900 dark:text-amber-200" role="status">
+      <CalendarClock class="size-4 shrink-0" />
+      <p class="min-w-0 flex-1 font-medium">{{ t('pos.saleDay.banner', { date: formatDate(calendarDay(pastSaleDay), { dateStyle: 'full' }) }) }}</p>
+      <Button variant="outline" size="sm" class="shrink-0" @click="setSaleDay('')">{{ t('pos.saleDay.backToToday') }}</Button>
+    </div>
+    <div v-if="customersOn || canChooseDay" class="flex flex-wrap items-center gap-2 border-b px-3 py-1.5">
+      <SaleDayPicker v-if="canChooseDay" :model-value="pastSaleDay" @update:model-value="setSaleDay" />
+      <template v-if="customersOn && activeSlot.customer">
         <button
           type="button"
           class="flex min-w-0 items-center gap-1.5 rounded-full bg-primary/10 py-1 pl-2.5 pr-3 text-sm font-medium text-primary hover:bg-primary/15"
@@ -201,7 +213,7 @@ watch(activeSlotIndex, () => {
         </Button>
       </template>
       <button
-        v-else
+        v-else-if="customersOn"
         type="button"
         class="flex items-center gap-1.5 rounded-full border border-dashed px-3 py-1 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
         @click="showCustomerPicker = true"

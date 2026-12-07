@@ -8,6 +8,8 @@ import type { NumberPadKey } from '@/components/pos/NumberPad.vue'
 import type { Customer } from '@/composables/useCustomers'
 import type { PaymentInput, PaymentMethod } from '@/composables/useSales'
 import { paymentMethodLabel } from '@/composables/useSales'
+import { calendarDay } from '@/composables/useSuppliers'
+import { formatDate } from '~/utils/i18n'
 import { currencyCode, currencyDecimals, formatMoney, inputTextToMinor, majorToMinor, minorToInputText } from '~/utils/money'
 
 const props = defineProps<{
@@ -16,6 +18,7 @@ const props = defineProps<{
   numpadEnabled: boolean
   customer?: { id: string; name: string } | null
   confirmLabel?: string
+  pastSaleDay?: string
 }>()
 const emit = defineEmits<{ pay: [payments: PaymentInput[]] }>()
 
@@ -130,6 +133,9 @@ const pressNumpad = (key: NumberPadKey) => {
 
       <form class="grid gap-4" :class="numpadEnabled ? 'sm:grid-cols-[1fr_15rem]' : ''" @submit.prevent="submit">
         <div class="flex flex-col gap-3">
+          <p v-if="pastSaleDay" class="rounded-lg bg-amber-500/15 px-3 py-2 text-sm font-medium text-amber-900 dark:text-amber-200">
+            {{ t('pos.saleDay.banner', { date: formatDate(calendarDay(pastSaleDay), { dateStyle: 'full' }) }) }}
+          </p>
           <div class="flex items-baseline justify-between rounded-xl bg-muted/60 px-4 py-3">
             <span class="text-sm text-muted-foreground">{{ t('pos.payment.toPay') }}</span>
             <span class="text-3xl font-bold tabular-nums">{{ formatMoney(total) }}</span>

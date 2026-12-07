@@ -20,7 +20,9 @@
     "empty": "No sales in this period.",
     "shop": "Shop"
   },
+  "enteredLaterBadge": "Entered later",
   "details": {
+    "enteredLater": "Entered later: {name} recorded this sale on {date}",
     "title": "Sale",
     "wholesale": "Wholesale",
     "beforeDiscounts": "Before discounts",

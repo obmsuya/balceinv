@@ -182,6 +182,7 @@ onMounted(async () => {
                     <Badge v-else-if="sale.refunded_total" variant="outline" class="border-amber-500/40 font-sans font-normal text-amber-700 dark:text-amber-400">
                       {{ sale.refunded_total >= sale.total ? t('sales.refund.badge') : t('sales.refund.partBadge', { amount: formatMoney(sale.refunded_total) }) }}
                     </Badge>
+                    <Badge v-if="sale.entered_at" variant="outline" class="border-amber-500/40 font-sans font-normal text-amber-700 dark:text-amber-400">{{ t('sales.enteredLaterBadge') }}</Badge>
                     <Badge v-if="sale.fiscal_status && sale.fiscal_status !== 'sent'" :variant="sale.fiscal_status === 'failed' ? 'destructive' : 'secondary'" class="font-sans font-normal">
                       {{ fiscalStatusLabel(sale.fiscal_status) }}
                     </Badge>

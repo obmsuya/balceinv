@@ -125,6 +125,7 @@ export interface Sale {
   credit_amount: number
   order_number: string | null
   created_at: string
+  entered_at?: string | null
   items: SaleLine[]
   winga_lines: WingaLine[]
   payments: PaymentInput[]
@@ -175,6 +176,7 @@ export interface SaleSummary {
   voided_at: string | null
   refunded_total: number
   created_at: string
+  entered_at?: string | null
 }
 
 export interface SaleTotals {
@@ -266,12 +268,12 @@ export const useSales = () => {
     return quoteResponse.data
   }
 
-  const createSale = async (clientRef: string, items: SaleLineInput[], payments: PaymentInput[], note: string | null, customerId: string | null, wingaLines: WingaLineInput[] = []): Promise<Sale> => {
+  const createSale = async (clientRef: string, items: SaleLineInput[], payments: PaymentInput[], note: string | null, customerId: string | null, wingaLines: WingaLineInput[] = [], saleDay = ''): Promise<Sale> => {
     saving.value = true
     try {
       const saleResponse = await apiFetch<ApiEnvelope<Sale>>('/api/sales', {
         method: 'POST',
-        body: { client_ref: clientRef, items, winga_lines: wingaLines.length ? wingaLines : undefined, payments, note, customer_id: customerId ?? undefined },
+        body: { client_ref: clientRef, items, winga_lines: wingaLines.length ? wingaLines : undefined, payments, note, customer_id: customerId ?? undefined, sold_on: saleDay || undefined },
       })
       return saleResponse.data
     } finally {
