@@ -109,6 +109,16 @@
     "saleFailed": "Imeshindwa kukamilisha mauzo",
     "saleAlreadySaved": "Mauzo haya yalishahifadhiwa kabla mtandao haujakatika. Kikapu kimesafishwa; fungua Mauzo kuyaona au kuchapisha risiti."
   },
+  "saleDay": {
+    "today": "Leo",
+    "choose": "Chagua siku ya mauzo",
+    "label": "Siku ya mauzo",
+    "help": "Kwa mauzo ambayo hukuyarekodi siku hiyo. Yanahesabiwa siku unayochagua, na yanawekewa alama kuwa yaliingizwa baadaye.",
+    "use": "Tumia siku hii",
+    "backToToday": "Rudi leo",
+    "banner": "Unarekodi mauzo ya {date}",
+    "savedOn": "Yamehifadhiwa kwenye {date}"
+  },
   "customer": {
     "add": "Ongeza mteja",
     "change": "Badilisha mteja",

@@ -109,6 +109,16 @@
     "saleFailed": "The sale failed",
     "saleAlreadySaved": "This sale was already saved before the connection dropped. The cart is cleared; open Sales to see it or print the receipt."
   },
+  "saleDay": {
+    "today": "Today",
+    "choose": "Choose the day of the sale",
+    "label": "Day of the sale",
+    "help": "For a sale you did not record that day. It counts on the day you choose, and is marked as entered later.",
+    "use": "Use this day",
+    "backToToday": "Back to today",
+    "banner": "Recording sales for {date}",
+    "savedOn": "Saved on {date}"
+  },
   "customer": {
     "add": "Add customer",
     "change": "Change the customer",

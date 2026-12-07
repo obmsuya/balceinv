@@ -180,6 +180,8 @@
   "cannot_convert": "Hati hii haiwezi kubadilishwa kuwa hiyo",
   "try_again": "Mtu mwingine amehifadhi wakati huo huo. Jaribu tena.",
   "price_change_not_allowed": "Huna ruhusa ya kubadilisha bei za kuuza",
+  "past_sale_not_allowed": "Huna ruhusa ya kurekodi mauzo ya siku zilizopita",
+  "past_sale_with_efd": "Maduka yanayotuma risiti TRA hayawezi kurekodi mauzo ya siku zilizopita",
   "winga_off": "Kuuza bidhaa za maduka mengine kumezimwa. Kuwashe kwenye Mipangilio → Vipengele.",
   "invalid_winga_line": "Ipe bidhaa ya duka lingine jina, na usilipe duka lingine zaidi ya anacholipa mteja.",
   "empty_sale": "Ongeza angalau bidhaa moja.",

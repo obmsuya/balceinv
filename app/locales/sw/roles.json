@@ -47,6 +47,7 @@
     "orders": "Oda za wateja",
     "accounting": "Uhasibu",
     "tillDiscounts": "Punguzo la kaunta",
+    "pastSales": "Mauzo ya siku zilizopita",
     "invoices": "Ankara na nukuu za bei"
   },
   "permissions": {
@@ -139,6 +140,9 @@
       "create": "Rekodi pesa inayoingia na kutoka",
       "edit": "Rekebisha na funga vitabu",
       "delete": "Batilisha maingizo"
+    },
+    "pastSales": {
+      "create": "Rekodi mauzo ya siku zilizopita"
     },
     "tillDiscounts": {
       "create": "Kutoa punguzo kaunta"

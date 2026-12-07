@@ -47,6 +47,7 @@
     "orders": "Customer orders",
     "accounting": "Accounting",
     "tillDiscounts": "Till discounts",
+    "pastSales": "Sales for past days",
     "invoices": "Invoices and quotations"
   },
   "permissions": {
@@ -139,6 +140,9 @@
       "create": "Record money in and out",
       "edit": "Adjust and close the books",
       "delete": "Reverse entries"
+    },
+    "pastSales": {
+      "create": "Record sales for past days"
     },
     "tillDiscounts": {
       "create": "Give discounts at the till"

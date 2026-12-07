@@ -95,6 +95,9 @@ const printReceipt = () => {
 
       <Skeleton v-if="!sale" class="h-40 w-full" />
       <div v-else class="flex flex-col gap-3">
+        <p v-if="sale.entered_at" class="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-900 dark:text-amber-200">
+          {{ t('sales.details.enteredLater', { name: sale.cashier_name, date: formatDateTime(sale.entered_at) }) }}
+        </p>
         <div v-if="sale.voided_at" class="rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm">
           <p class="font-medium text-destructive">{{ t('sales.void.voidedBy', { name: sale.voided_by_name ?? '', date: formatDateTime(sale.voided_at) }) }}</p>
           <p class="text-muted-foreground">{{ sale.void_reason }}</p>
