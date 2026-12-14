@@ -95,6 +95,7 @@ const printReceipt = () => {
 
       <Skeleton v-if="!sale" class="h-40 w-full" />
       <div v-else class="flex flex-col gap-3">
+        <p v-if="sale.without_vat" class="rounded-md border px-3 py-2 text-sm text-muted-foreground">{{ t('sales.details.withoutVat') }}</p>
         <p v-if="sale.entered_at" class="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-900 dark:text-amber-200">
           {{ t('sales.details.enteredLater', { name: sale.cashier_name, date: formatDateTime(sale.entered_at) }) }}
         </p>

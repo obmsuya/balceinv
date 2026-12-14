@@ -126,6 +126,7 @@ export interface Sale {
   order_number: string | null
   created_at: string
   entered_at?: string | null
+  without_vat?: boolean
   items: SaleLine[]
   winga_lines: WingaLine[]
   payments: PaymentInput[]
@@ -177,6 +178,7 @@ export interface SaleSummary {
   refunded_total: number
   created_at: string
   entered_at?: string | null
+  without_vat?: boolean
 }
 
 export interface SaleTotals {
@@ -260,20 +262,20 @@ export const useSales = () => {
   const loading = ref(false)
   const saving = ref(false)
 
-  const quoteSale = async (items: SaleLineInput[], wingaLines: WingaLineInput[] = []): Promise<SaleQuote> => {
+  const quoteSale = async (items: SaleLineInput[], wingaLines: WingaLineInput[] = [], withoutVat = false): Promise<SaleQuote> => {
     const quoteResponse = await apiFetch<ApiEnvelope<SaleQuote>>('/api/sales/quote', {
       method: 'POST',
-      body: { items, winga_lines: wingaLines },
+      body: { items, winga_lines: wingaLines, without_vat: withoutVat || undefined },
     })
     return quoteResponse.data
   }
 
-  const createSale = async (clientRef: string, items: SaleLineInput[], payments: PaymentInput[], note: string | null, customerId: string | null, wingaLines: WingaLineInput[] = [], saleDay = ''): Promise<Sale> => {
+  const createSale = async (clientRef: string, items: SaleLineInput[], payments: PaymentInput[], note: string | null, customerId: string | null, wingaLines: WingaLineInput[] = [], saleDay = '', withoutVat = false): Promise<Sale> => {
     saving.value = true
     try {
       const saleResponse = await apiFetch<ApiEnvelope<Sale>>('/api/sales', {
         method: 'POST',
-        body: { client_ref: clientRef, items, winga_lines: wingaLines.length ? wingaLines : undefined, payments, note, customer_id: customerId ?? undefined, sold_on: saleDay || undefined },
+        body: { client_ref: clientRef, items, winga_lines: wingaLines.length ? wingaLines : undefined, payments, note, customer_id: customerId ?? undefined, sold_on: saleDay || undefined, without_vat: withoutVat || undefined },
       })
       return saleResponse.data
     } finally {

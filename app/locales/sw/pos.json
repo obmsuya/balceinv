@@ -36,7 +36,9 @@
     "heldWaiting": {
       "one": "+{count} kinasubiri",
       "other": "+{count} vinasubiri"
-    }
+    },
+    "noVat": "Hakuna VAT kwenye mauzo haya",
+    "vatSwitch": "VAT kwenye mauzo haya"
   },
   "numpad": {
     "label": "Vitufe vya namba",

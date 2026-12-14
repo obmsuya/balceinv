@@ -43,7 +43,8 @@
     "share": "Tuma",
     "cashierDiscount": "Punguzo la keshia −{amount}",
     "extraPerItem": "Ziada +{amount} kila moja",
-    "wingaShare": "Lipa duka lingine {amount}"
+    "wingaShare": "Lipa duka lingine {amount}",
+    "withoutVat": "Imeuzwa bila VAT"
   },
   "efd": {
     "sending": "Inatuma kwa EFD…"
@@ -112,5 +113,6 @@
     "badge": "Pesa imerudishwa",
     "partBadge": "Imerudishwa {amount}"
   },
-  "subtitleAllShops": "Risiti zote za maduka yako yote"
+  "subtitleAllShops": "Risiti zote za maduka yako yote",
+  "noVatBadge": "Bila VAT"
 }

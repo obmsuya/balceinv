@@ -40,6 +40,7 @@ export interface CartSlot {
   clientRef: string | null
   note: string
   customer?: CartCustomer | null
+  withoutVat?: boolean
 }
 
 export const cartSlotCount = 3
@@ -180,6 +181,12 @@ export const useCart = () => {
     touch()
   }
 
+  const setWithoutVat = (isWithoutVat: boolean) => {
+    activeSlot.value.withoutVat = isWithoutVat
+    activeSlot.value.clientRef = null
+    persist()
+  }
+
   const setSaleDay = (chosenDay: string) => {
     saleDay.value = chosenDay
     for (const slot of slots.value) slot.clientRef = null
@@ -228,6 +235,7 @@ export const useCart = () => {
     setNote,
     setCustomer,
     setSaleDay,
+    setWithoutVat,
     selectSlot,
     takeMultiplier,
     checkoutReference,

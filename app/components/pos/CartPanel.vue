@@ -10,6 +10,7 @@ import WingaLineDialog from '@/components/pos/WingaLineDialog.vue'
 import type { NumberPadKey } from '@/components/pos/NumberPad.vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import type { LinePrice } from '@/composables/useTillQuote'
 import type { SaleQuote } from '@/composables/useSales'
@@ -48,12 +49,15 @@ const {
   setNote,
   setCustomer,
   setSaleDay,
+  setWithoutVat,
   selectSlot,
 } = useCart()
 const { t, formatNumber } = useI18n()
-const { customersOn, wingaOn } = useFeatures()
+const { customersOn, wingaOn, vatOn } = useFeatures()
 const { hasPermission } = usePermissions()
 const canDiscount = computed(() => hasPermission('till_discounts', 'create'))
+const canSellWithoutVat = computed(() => vatOn.value && hasPermission('sales_without_vat', 'create'))
+const isWithoutVat = computed(() => activeSlot.value.withoutVat === true)
 
 const numpadOpenStorageKey = 'balce:till-numpad-open'
 
@@ -396,7 +400,14 @@ watch(activeSlotIndex, () => {
             <dt>{{ t('pos.cart.discounts') }}</dt>
             <dd class="tabular-nums">−{{ formatMoney(quote.discount_total) }}</dd>
           </div>
-          <div v-if="isExact && quote?.tax_total" class="flex justify-between text-xs text-muted-foreground">
+          <div v-if="canSellWithoutVat" class="flex items-center justify-between text-xs" :class="isWithoutVat ? 'font-medium text-amber-700 dark:text-amber-400' : 'text-muted-foreground'">
+            <dt class="flex items-center gap-2">
+              <Switch id="sale-vat" class="scale-75" :model-value="!isWithoutVat" :aria-label="t('pos.cart.vatSwitch')" @update:model-value="(isVatOn: boolean) => setWithoutVat(!isVatOn)" />
+              <label for="sale-vat">{{ isWithoutVat ? t('pos.cart.noVat') : t('pos.cart.includesTax', { rate: formatNumber((quote?.tax_rate_basis_points ?? 0) / 100) }) }}</label>
+            </dt>
+            <dd class="tabular-nums">{{ isExact && quote && !isWithoutVat ? formatMoney(quote.tax_total) : '' }}</dd>
+          </div>
+          <div v-else-if="isExact && quote?.tax_total" class="flex justify-between text-xs text-muted-foreground">
             <dt>{{ t('pos.cart.includesTax', { rate: formatNumber(quote.tax_rate_basis_points / 100) }) }}</dt>
             <dd class="tabular-nums">{{ formatMoney(quote.tax_total) }}</dd>
           </div>

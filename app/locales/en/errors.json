@@ -189,5 +189,6 @@
   "order_has_deliveries": "Stock already arrived against this order, so it cannot be deleted. Cancel it instead",
   "paid_more_than_due": "That is more than is still owed on this stock arrival",
   "draft_not_found": "This draft was already deleted",
-  "invalid_draft": "The draft could not be saved"
+  "invalid_draft": "The draft could not be saved",
+  "without_vat_not_allowed": "You are not allowed to sell without VAT"
 }
