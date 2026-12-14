@@ -189,5 +189,6 @@
   "order_has_deliveries": "Stoku imekwisha fika kwa oda hii, hivyo haiwezi kufutwa. Ighairi badala yake",
   "paid_more_than_due": "Hiki ni zaidi ya kinachodaiwa kwenye stoku hii iliyofika",
   "draft_not_found": "Rasimu hii ilikwisha futwa",
-  "invalid_draft": "Rasimu haikuweza kuhifadhiwa"
+  "invalid_draft": "Rasimu haikuweza kuhifadhiwa",
+  "without_vat_not_allowed": "Huna ruhusa ya kuuza bila VAT"
 }

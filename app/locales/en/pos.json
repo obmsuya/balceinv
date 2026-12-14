@@ -36,7 +36,9 @@
     "heldWaiting": {
       "one": "+{count} held",
       "other": "+{count} held"
-    }
+    },
+    "noVat": "No VAT on this sale",
+    "vatSwitch": "VAT on this sale"
   },
   "numpad": {
     "label": "Number pad",

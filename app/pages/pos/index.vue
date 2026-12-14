@@ -160,7 +160,7 @@ const startPayment = async () => {
 const completeSale = async (payments: PaymentInput[]) => {
   const clientRef = checkoutReference()
   try {
-    const sale = await createSale(clientRef, cartItems.value, payments, activeSlot.value.note.trim() || null, saleCustomer.value?.id ?? null, wingaItems.value, pastSaleDay.value)
+    const sale = await createSale(clientRef, cartItems.value, payments, activeSlot.value.note.trim() || null, saleCustomer.value?.id ?? null, wingaItems.value, pastSaleDay.value, activeSlot.value.withoutVat === true)
     showPayment.value = false
     clearActive()
     saleFiscal.value = sale.fiscal

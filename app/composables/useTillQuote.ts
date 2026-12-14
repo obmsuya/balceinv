@@ -20,6 +20,7 @@ export const useTillQuote = () => {
   const quotedKeys = ref<string[]>([])
   const quotedRequests = ref<string[]>([])
   const quotedWingaRequest = ref('')
+  const quotedWithoutVat = ref(false)
   const quoteError = ref('')
   const quoting = ref(false)
   let quoteGeneration = 0
@@ -39,6 +40,7 @@ export const useTillQuote = () => {
     unit_price: wingaLine.unitPrice,
     winga_share: wingaLine.wingaShare,
   })))
+  const withoutVat = computed(() => activeSlot.value.withoutVat === true)
   const wingaTotal = computed(() => wingaItems.value.reduce((sum, wingaItem) => sum + wingaItem.quantity * wingaItem.unit_price, 0))
 
   const quotedByKey = computed(() => {
@@ -70,6 +72,7 @@ export const useTillQuote = () => {
   const isExact = computed(() => quote.value !== null
     && quote.value.lines.length === linePrices.value.length
     && quotedWingaRequest.value === JSON.stringify(wingaItems.value)
+    && quotedWithoutVat.value === withoutVat.value
     && linePrices.value.every(linePrice => linePrice.isExact))
   const shortLineCount = computed(() => activeSlot.value.lines.filter((cartLine, lineIndex) => {
     const inStock = linePrices.value[lineIndex]?.inStock
@@ -80,6 +83,7 @@ export const useTillQuote = () => {
     const generation = ++quoteGeneration
     const requestedItems = cartItems.value
     const requestedWingaItems = wingaItems.value
+    const requestedWithoutVat = withoutVat.value
     const requestedKeys = activeSlot.value.lines.map(cartLine => cartLine.key)
     if (!requestedItems.length && !requestedWingaItems.length) {
       quote.value = null
@@ -92,12 +96,13 @@ export const useTillQuote = () => {
     }
     quoting.value = true
     try {
-      const freshQuote = await quoteSale(requestedItems, requestedWingaItems)
+      const freshQuote = await quoteSale(requestedItems, requestedWingaItems, requestedWithoutVat)
       if (generation !== quoteGeneration) return
       quote.value = freshQuote
       quotedKeys.value = requestedKeys
       quotedRequests.value = requestedItems.map(requestedItem => JSON.stringify(requestedItem))
       quotedWingaRequest.value = JSON.stringify(requestedWingaItems)
+      quotedWithoutVat.value = requestedWithoutVat
       quoteError.value = ''
     } catch (error: any) {
       if (generation !== quoteGeneration) return
@@ -117,7 +122,7 @@ export const useTillQuote = () => {
     }
   }
 
-  watch([cartItems, wingaItems], () => {
+  watch([cartItems, wingaItems, withoutVat], () => {
     quoting.value = true
     requestQuoteSoon()
   }, { deep: true })
@@ -128,6 +133,7 @@ export const useTillQuote = () => {
     quoting,
     cartItems,
     wingaItems,
+    withoutVat,
     linePrices,
     total,
     isExact,

@@ -48,7 +48,8 @@
     "accounting": "Accounting",
     "tillDiscounts": "Till discounts",
     "pastSales": "Sales for past days",
-    "invoices": "Invoices and quotations"
+    "invoices": "Invoices and quotations",
+    "salesWithoutVat": "Sales without VAT"
   },
   "permissions": {
     "products": {
@@ -152,6 +153,9 @@
       "create": "Make invoices, quotations and delivery notes",
       "edit": "Issue, deliver and record payments on invoices",
       "delete": "Cancel invoices"
+    },
+    "salesWithoutVat": {
+      "create": "Sell without VAT"
     }
   },
   "table": {

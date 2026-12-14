@@ -43,7 +43,8 @@
     "share": "Share",
     "cashierDiscount": "Cashier discount −{amount}",
     "extraPerItem": "Extra +{amount} each",
-    "wingaShare": "Pay other shop {amount}"
+    "wingaShare": "Pay other shop {amount}",
+    "withoutVat": "Sold without VAT"
   },
   "efd": {
     "sending": "Sending to EFD…"
@@ -112,5 +113,6 @@
     "badge": "Refunded",
     "partBadge": "Refunded {amount}"
   },
-  "subtitleAllShops": "Every receipt from all your shops"
+  "subtitleAllShops": "Every receipt from all your shops",
+  "noVatBadge": "No VAT"
 }

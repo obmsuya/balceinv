@@ -48,7 +48,8 @@
     "accounting": "Uhasibu",
     "tillDiscounts": "Punguzo la kaunta",
     "pastSales": "Mauzo ya siku zilizopita",
-    "invoices": "Ankara na nukuu za bei"
+    "invoices": "Ankara na nukuu za bei",
+    "salesWithoutVat": "Mauzo bila VAT"
   },
   "permissions": {
     "products": {
@@ -152,6 +153,9 @@
       "create": "Andaa ankara, nukuu za bei na hati za kupokelea",
       "edit": "Toa, kabidhi na rekodi malipo ya ankara",
       "delete": "Ghairi ankara"
+    },
+    "salesWithoutVat": {
+      "create": "Uza bila VAT"
     }
   },
   "table": {
