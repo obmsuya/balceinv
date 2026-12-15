@@ -91,7 +91,7 @@ const table = useVueTable({
           </TableRow>
         </TableHeader>
         <TableBody>
-          <template v-if="table.getRowModel().rows?.length">
+          <TransitionGroup v-if="table.getRowModel().rows?.length" move-class="table-row-move">
             <TableRow
               v-for="row in table.getRowModel().rows"
               :key="row.id"
@@ -104,7 +104,7 @@ const table = useVueTable({
                 />
               </TableCell>
             </TableRow>
-          </template>
+          </TransitionGroup>
           <TableRow v-else>
             <TableCell :colspan="columns.length" class="h-24 text-center">
               {{ t('common.states.noResults') }}

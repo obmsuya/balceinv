@@ -61,7 +61,7 @@ const columnClass = (columnDef: ColumnDef<RowData, any>): string =>
               <TableCell :colspan="columns.length"><Skeleton class="h-6 w-full" /></TableCell>
             </TableRow>
           </template>
-          <template v-else-if="table.getRowModel().rows.length">
+          <TransitionGroup v-else-if="table.getRowModel().rows.length" move-class="table-row-move">
             <TableRow
               v-for="row in table.getRowModel().rows"
               :key="row.id"
@@ -72,7 +72,7 @@ const columnClass = (columnDef: ColumnDef<RowData, any>): string =>
                 <FlexRender :render="cell.column.columnDef.cell" :props="cell.getContext()" />
               </TableCell>
             </TableRow>
-          </template>
+          </TransitionGroup>
           <TableRow v-else>
             <TableCell :colspan="columns.length" class="h-24 text-center text-muted-foreground">{{ emptyText || t('common.states.noResults') }}</TableCell>
           </TableRow>
