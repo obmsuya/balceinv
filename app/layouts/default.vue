@@ -6,7 +6,7 @@
       <CustomSidebar class="print:hidden" />
       <main
         :class="[
-          'min-w-0 flex-1 p-4 transition-all duration-200 md:p-6 print:!m-0 print:p-0',
+          'min-w-0 flex-1 p-4 transition-[margin] duration-200 ease-out motion-reduce:transition-none md:p-6 print:!m-0 print:p-0',
           sidebarCollapsed ? 'md:ml-16' : 'md:ml-64'
         ]"
       >

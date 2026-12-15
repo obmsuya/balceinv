@@ -20,7 +20,7 @@ const delegatedProps = reactiveOmit(props, "class")
   >
     <slot />
     <TabsIndicator
-      class="pointer-events-none absolute inset-y-0 left-0 w-[var(--reka-tabs-indicator-size)] translate-x-[var(--reka-tabs-indicator-position)] rounded-t-md border-b-2 border-primary bg-primary/10 transition-[width,transform] duration-300 ease-out motion-reduce:transition-none"
+      class="pointer-events-none absolute inset-y-0 left-0 w-[var(--reka-tabs-indicator-size)] translate-x-[var(--reka-tabs-indicator-position)] rounded-t-md border-b-2 border-primary bg-primary/10 transition-[width,translate] duration-300 ease-out motion-reduce:transition-none"
     />
   </TabsList>
 </template>

@@ -49,6 +49,10 @@ const profitTodayHint = computed(() => {
 })
 const profitChange = computed(() => dashboard.value ? percentChange(dashboard.value.today.gross_profit, dashboard.value.yesterday.gross_profit) : null)
 const stockAlertCount = computed(() => (dashboard.value ? dashboard.value.stock.low_count + dashboard.value.stock.out_count : 0))
+const shownSalesToday = useCountUp(() => today.value?.total ?? 0)
+const shownProfitToday = useCountUp(() => today.value?.gross_profit ?? 0)
+const shownMonthTotal = useCountUp(() => dashboard.value?.month_to_date.total ?? 0)
+const shownStockAlertCount = useCountUp(stockAlertCount)
 
 const reload = () => fetchDashboard(shopScope.value)
 
@@ -122,28 +126,28 @@ onUnmounted(() => {
     <div class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4" data-tour="dashboard-stats">
       <StatCard
         :title="t('dashboard.stats.salesToday')"
-        :value="today ? formatMoney(today.total) : null"
+        :value="today ? formatMoney(shownSalesToday) : null"
         :change="salesChange"
         :hint="salesTodayHint"
         :icon="Wallet"
       />
       <StatCard
         :title="t('dashboard.stats.profitToday')"
-        :value="today ? formatMoney(today.gross_profit) : null"
+        :value="today ? formatMoney(shownProfitToday) : null"
         :change="profitChange"
         :hint="profitTodayHint"
         :icon="PiggyBank"
       />
       <StatCard
         :title="t('dashboard.stats.thisMonth')"
-        :value="dashboard ? formatMoney(dashboard.month_to_date.total) : null"
+        :value="dashboard ? formatMoney(shownMonthTotal) : null"
         :hint="dashboard ? `${t('reports.counts.sales', { count: dashboard.month_to_date.sale_count })} · ${t('dashboard.stats.monthProfit', { amount: formatMoney(dashboard.month_to_date.gross_profit) })}` : ''"
         :icon="TrendingUp"
       />
       <NuxtLink to="/stock?status=low" class="rounded-xl transition-shadow hover:shadow-md">
         <StatCard
           :title="t('dashboard.stats.stockAlerts')"
-          :value="dashboard ? String(stockAlertCount) : null"
+          :value="dashboard ? String(shownStockAlertCount) : null"
           :hint="dashboard ? t('dashboard.stats.stockHint', { out: dashboard.stock.out_count, low: dashboard.stock.low_count }) : ''"
           :icon="Boxes"
         />
