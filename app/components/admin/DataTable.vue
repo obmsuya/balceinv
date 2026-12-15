@@ -40,13 +40,16 @@ const table = useVueTable({
   getPaginationRowModel: getPaginationRowModel(),
 })
 
+const tableContainer = ref<HTMLElement | null>(null)
+useRowGlide(tableContainer, () => table.getRowModel().rows.map(row => row.id).join('|'))
+
 const columnClass = (columnDef: ColumnDef<RowData, any>): string =>
   (columnDef.meta as { class?: string } | undefined)?.class ?? ''
 </script>
 
 <template>
   <div class="flex flex-col gap-3">
-    <div class="overflow-x-auto rounded-md border bg-background">
+    <div ref="tableContainer" class="overflow-x-auto rounded-md border bg-background">
       <Table>
         <TableHeader>
           <TableRow v-for="headerGroup in table.getHeaderGroups()" :key="headerGroup.id">
@@ -61,10 +64,11 @@ const columnClass = (columnDef: ColumnDef<RowData, any>): string =>
               <TableCell :colspan="columns.length"><Skeleton class="h-6 w-full" /></TableCell>
             </TableRow>
           </template>
-          <TransitionGroup v-else-if="table.getRowModel().rows.length" move-class="table-row-move">
+          <template v-else-if="table.getRowModel().rows.length">
             <TableRow
               v-for="row in table.getRowModel().rows"
               :key="row.id"
+              :data-row-id="row.id"
               :class="isRowClickable ? 'cursor-pointer' : ''"
               @click="isRowClickable && emit('rowClick', row.original)"
             >
@@ -72,7 +76,7 @@ const columnClass = (columnDef: ColumnDef<RowData, any>): string =>
                 <FlexRender :render="cell.column.columnDef.cell" :props="cell.getContext()" />
               </TableCell>
             </TableRow>
-          </TransitionGroup>
+          </template>
           <TableRow v-else>
             <TableCell :colspan="columns.length" class="h-24 text-center text-muted-foreground">{{ emptyText || t('common.states.noResults') }}</TableCell>
           </TableRow>

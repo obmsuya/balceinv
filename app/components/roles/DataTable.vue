@@ -61,6 +61,9 @@ const table = useVueTable({
     },
   },
 });
+
+const tableContainer = ref<HTMLElement | null>(null);
+useRowGlide(tableContainer, () => table.getRowModel().rows.map(row => row.id).join('|'));
 </script>
 
 <template>
@@ -77,7 +80,7 @@ const table = useVueTable({
       </div>
     </div>
 
-    <div class="overflow-x-auto rounded-md border">
+    <div ref="tableContainer" class="overflow-x-auto rounded-md border">
       <Table>
         <TableHeader>
           <TableRow v-for="headerGroup in table.getHeaderGroups()" :key="headerGroup.id">
@@ -91,10 +94,11 @@ const table = useVueTable({
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TransitionGroup v-if="table.getRowModel().rows?.length" move-class="table-row-move">
+          <template v-if="table.getRowModel().rows?.length">
             <TableRow
               v-for="row in table.getRowModel().rows"
               :key="row.id"
+              :data-row-id="row.id"
               :data-state="row.getIsSelected() && 'selected'"
             >
               <TableCell v-for="cell in row.getVisibleCells()" :key="cell.id">
@@ -104,7 +108,7 @@ const table = useVueTable({
                 />
               </TableCell>
             </TableRow>
-          </TransitionGroup>
+          </template>
           <TableRow v-else>
             <TableCell :colspan="columns.length" class="h-24 text-center">
               {{ t('common.states.noResults') }}

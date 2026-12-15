@@ -151,12 +151,3 @@
     }
   }
 }
-.table-row-move {
-  transition: transform 300ms ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .table-row-move {
-    transition: none;
-  }
-}
