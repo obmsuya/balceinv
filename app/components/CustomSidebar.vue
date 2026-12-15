@@ -52,6 +52,11 @@ watch(() => route.path, () => {
   if (isPhoneWidth) sidebarCollapsed.value = true;
 });
 
+const labelFadeClass = computed(() => [
+  'transition-opacity duration-200 motion-reduce:transition-none',
+  sidebarCollapsed.value ? 'sr-only opacity-0' : 'opacity-100',
+]);
+
 const isActive = (path: string): boolean => {
   return route.path === path || route.path.startsWith(path + '/');
 };
@@ -102,14 +107,14 @@ const navigationItems = computed(() => {
   <aside
     data-tour="sidebar"
     :class="[
-      'fixed left-0 top-16 bottom-0 border-r bg-background transition-all duration-200 z-40',
+      'fixed left-0 top-16 bottom-0 border-r bg-background transition-[width,translate,box-shadow] duration-200 ease-out motion-reduce:transition-none z-40',
       sidebarCollapsed ? 'w-16 -translate-x-full md:translate-x-0' : 'w-64 shadow-lg md:shadow-none'
     ]"
   >
     <div class="flex flex-col h-full p-3">
       <div class="flex-1 min-h-0 space-y-4 overflow-y-auto overscroll-contain">
         <div v-if="navigationItems.operations.length > 0">
-          <p v-if="!sidebarCollapsed" class="text-xs font-semibold uppercase text-muted-foreground px-3 mb-2">{{ t('nav.groups.operations') }}</p>
+          <p :class="['text-xs font-semibold uppercase text-muted-foreground px-3 mb-2', labelFadeClass]">{{ t('nav.groups.operations') }}</p>
           <NuxtLink
             v-for="item in navigationItems.operations"
             :key="item.path"
@@ -122,7 +127,7 @@ const navigationItems = computed(() => {
             ]"
           >
             <component :is="item.icon" class="h-4 w-4 shrink-0" :class="{ 'mr-3': !sidebarCollapsed }" />
-            <span v-if="!sidebarCollapsed" class="text-sm font-medium">{{ item.label }}</span>
+            <span :class="['text-sm font-medium', labelFadeClass]">{{ item.label }}</span>
             <Badge v-if="item.badge && !sidebarCollapsed" variant="destructive" class="ml-auto">{{ item.badge }}</Badge>
           </NuxtLink>
         </div>
@@ -130,7 +135,7 @@ const navigationItems = computed(() => {
         <Separator v-if="navigationItems.management.length > 0" />
 
         <div v-if="navigationItems.management.length > 0">
-          <p v-if="!sidebarCollapsed" class="text-xs font-semibold uppercase text-muted-foreground px-3 mb-2">{{ t('nav.groups.management') }}</p>
+          <p :class="['text-xs font-semibold uppercase text-muted-foreground px-3 mb-2', labelFadeClass]">{{ t('nav.groups.management') }}</p>
           <NuxtLink
             v-for="item in navigationItems.management"
             :key="item.path"
@@ -143,14 +148,14 @@ const navigationItems = computed(() => {
             ]"
           >
             <component :is="item.icon" class="h-4 w-4 shrink-0" :class="{ 'mr-3': !sidebarCollapsed }" />
-            <span v-if="!sidebarCollapsed" class="text-sm font-medium">{{ item.label }}</span>
+            <span :class="['text-sm font-medium', labelFadeClass]">{{ item.label }}</span>
           </NuxtLink>
         </div>
 
         <Separator v-if="navigationItems.admin.length > 0" />
 
         <div v-if="navigationItems.admin.length > 0">
-          <p v-if="!sidebarCollapsed" class="text-xs font-semibold uppercase text-muted-foreground px-3 mb-2">{{ t('nav.groups.admin') }}</p>
+          <p :class="['text-xs font-semibold uppercase text-muted-foreground px-3 mb-2', labelFadeClass]">{{ t('nav.groups.admin') }}</p>
           <NuxtLink
             v-for="item in navigationItems.admin"
             :key="item.path"
@@ -163,7 +168,7 @@ const navigationItems = computed(() => {
             ]"
           >
             <component :is="item.icon" class="h-4 w-4 shrink-0" :class="{ 'mr-3': !sidebarCollapsed }" />
-            <span v-if="!sidebarCollapsed" class="text-sm font-medium">{{ item.label }}</span>
+            <span :class="['text-sm font-medium', labelFadeClass]">{{ item.label }}</span>
           </NuxtLink>
         </div>
       </div>
